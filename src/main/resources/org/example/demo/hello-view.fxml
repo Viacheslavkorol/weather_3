@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.web.WebView?>
+
+<VBox fx:id="rootContainer" alignment="TOP_CENTER" spacing="20.0" styleClass="main-bg" stylesheets="@style.css"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.demo.HelloController">
+
+    <padding>
+        <Insets top="20" right="40" bottom="20" left="40"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Label styleClass="title-text" text="Погода" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <font><Font name="System Bold" size="28.0" /></font>
+        </Label>
+
+        <Button text="📊 Графіки" onAction="#openGraphWindow" styleClass="btn-tab" style="-fx-font-size: 14px; cursor: hand;"/>
+
+        <Button text="📍" onAction="#useLocation" styleClass="btn-tab" style="-fx-font-size: 16px; cursor: hand;"/>
+
+        <TextField fx:id="txtCity" promptText="Введіть місто..." styleClass="search-bar" prefHeight="40" prefWidth="250"/>
+        <Button text="Пошук" onAction="#searchWeather" styleClass="btn-tab-active"/>
+
+        <ToggleButton fx:id="btnTheme" text="Темна тема" onAction="#toggleTheme" styleClass="toggle-btn"/>
+    </HBox>
+
+    <HBox spacing="40.0" VBox.vgrow="ALWAYS">
+
+        <VBox spacing="20.0" HBox.hgrow="ALWAYS">
+            <VBox alignment="CENTER" styleClass="weather-card" VBox.vgrow="ALWAYS" minHeight="300">
+                <HBox alignment="CENTER" spacing="30.0">
+                    <StackPane fx:id="mainIconContainer" prefHeight="120.0" prefWidth="120.0" />
+                    <VBox alignment="CENTER_LEFT">
+                        <Label fx:id="lblTemperature" styleClass="temp-text" text="--°" />
+                        <Label fx:id="lblCondition" text="Завантаження..." style="-fx-font-size: 24px;" styleClass="label"/>
+                    </VBox>
+                </HBox>
+                <Label fx:id="lblLocation" text="Місто" style="-fx-padding: 20 0 0 0; -fx-font-size: 18px;" styleClass="label"/>
+                <Label fx:id="lblDate" text="Дата" style="-fx-font-size: 16px; -fx-opacity: 0.8;" styleClass="label"/>
+            </VBox>
+
+            <VBox alignment="CENTER_LEFT" styleClass="weather-card" prefHeight="120.0">
+                <padding><Insets left="30.0" /></padding>
+                <Label text="Деталі" styleClass="label">
+                    <font><Font name="System Bold" size="16.0" /></font>
+                </Label>
+                <HBox spacing="20.0">
+                    <Label fx:id="lblHumidity" text="Вологість: --%" styleClass="label" style="-fx-opacity: 0.7;" />
+                    <Label fx:id="lblWind" text="Вітер: -- м/с" styleClass="label" style="-fx-opacity: 0.7;" />
+                </HBox>
+            </VBox>
+        </VBox>
+
+        <VBox spacing="20.0" minWidth="350" prefWidth="350">
+
+            <HBox spacing="10.0" styleClass="weather-card" alignment="CENTER" prefHeight="130.0">
+                <children>
+                    <VBox alignment="CENTER" spacing="5.0" styleClass="small-card">
+                        <Label fx:id="hour1Time" text="--" styleClass="label" />
+                        <StackPane fx:id="iconHour1" prefHeight="30" prefWidth="30" />
+                        <Label fx:id="hour1Temp" styleClass="small-temp" text="--" />
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="5.0" styleClass="small-card">
+                        <Label fx:id="hour2Time" text="--" styleClass="label" />
+                        <StackPane fx:id="iconHour2" prefHeight="30" prefWidth="30" />
+                        <Label fx:id="hour2Temp" styleClass="small-temp" text="--" />
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="5.0" styleClass="small-card">
+                        <Label fx:id="hour3Time" text="--" styleClass="label" />
+                        <StackPane fx:id="iconHour3" prefHeight="30" prefWidth="30" />
+                        <Label fx:id="hour3Temp" styleClass="small-temp" text="--" />
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="5.0" styleClass="small-card">
+                        <Label fx:id="hour4Time" text="--" styleClass="label" />
+                        <StackPane fx:id="iconHour4" prefHeight="30" prefWidth="30" />
+                        <Label fx:id="hour4Temp" styleClass="small-temp" text="--" />
+                    </VBox>
+                </children>
+            </HBox>
+
+            <VBox styleClass="weather-card" alignment="TOP_CENTER" spacing="12" prefHeight="180">
+                <padding><Insets top="15" bottom="15"/></padding>
+                <Label text="Прогноз на тиждень" styleClass="label" style="-fx-font-weight: bold"/>
+
+                <HBox alignment="CENTER" spacing="40">
+                    <Label fx:id="day1Name" text="--" prefWidth="100" style="-fx-font-weight:bold" styleClass="label"/>
+                    <StackPane fx:id="iconDay1" prefHeight="30" prefWidth="30" />
+                    <Label fx:id="day1Temp" text="--°" styleClass="label"/>
+                </HBox>
+                <HBox alignment="CENTER" spacing="40">
+                    <Label fx:id="day2Name" text="--" prefWidth="100" style="-fx-font-weight:bold" styleClass="label"/>
+                    <StackPane fx:id="iconDay2" prefHeight="30" prefWidth="30" />
+                    <Label fx:id="day2Temp" text="--°" styleClass="label"/>
+                </HBox>
+                <HBox alignment="CENTER" spacing="40">
+                    <Label fx:id="day3Name" text="--" prefWidth="100" style="-fx-font-weight:bold" styleClass="label"/>
+                    <StackPane fx:id="iconDay3" prefHeight="30" prefWidth="30" />
+                    <Label fx:id="day3Temp" text="--°" styleClass="label"/>
+                </HBox>
+            </VBox>
+
+            <VBox styleClass="weather-card" alignment="CENTER" prefHeight="180" minHeight="180">
+                <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                <WebView fx:id="mapView" prefHeight="160" minHeight="100" maxWidth="330"/>
+            </VBox>
+
+        </VBox>
+
+    </HBox>
+</VBox>

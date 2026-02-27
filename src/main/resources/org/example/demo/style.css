@@ -1,0 +1,89 @@
+
+.root {
+    -fx-font-family: "Arial";
+    -bg-color: #D6EAF8;
+    -card-bg: white;
+    -text-primary: #1d3557;
+    -text-secondary: #666;
+    -accent-color: #457b9d;
+}
+
+.dark-mode {
+    -bg-color: #1a1a2e;
+    -card-bg: #16213e;
+    -text-primary: #e94560;
+    -text-secondary: #aeb6bf;
+    -accent-color: #0f3460;
+}
+
+
+.main-bg {
+    -fx-background-color: -bg-color;
+}
+
+.weather-card, .small-card {
+    -fx-background-color: -card-bg;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 10, 0, 0, 5);
+}
+
+
+.label {
+    -fx-text-fill: -text-primary;
+}
+
+.title-text {
+    -fx-font-weight: bold;
+    -fx-font-size: 28px;
+}
+
+.temp-text {
+    -fx-font-weight: bold;
+    -fx-font-size: 64px;
+}
+
+.small-temp {
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+
+.search-bar {
+    -fx-background-color: -card-bg;
+    -fx-text-fill: -text-primary;
+    -fx-background-radius: 30;
+    -fx-padding: 5 15;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
+}
+
+.btn-tab {
+    -fx-background-color: -card-bg;
+    -fx-text-fill: -text-primary;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+
+.btn-tab-active {
+    -fx-background-color: -text-primary;
+    -fx-text-fill: -card-bg;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+
+
+.toggle-btn {
+    -fx-background-color: -card-bg;
+    -fx-text-fill: -text-primary;
+    -fx-background-radius: 20;
+    -fx-border-color: -text-primary;
+    -fx-border-radius: 20;
+    -fx-cursor: hand;
+}
+
+.toggle-btn:selected {
+    -fx-background-color: -text-primary;
+    -fx-text-fill: -card-bg;
+}
